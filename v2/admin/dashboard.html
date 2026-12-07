@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dweb 后台监测</title>
+<style>
+  body{font:14px/1.6 system-ui,sans-serif;margin:0;background:#f5f7fa;color:#222}
+  header{background:#166e56;color:#fff;padding:14px 20px;font-size:17px}
+  .wrap{max-width:900px;margin:18px auto;padding:0 16px}
+  .card{background:#fff;border-radius:10px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .kpi{background:#f0f6f3;border-radius:8px;padding:10px}
+  .kpi b{font-size:22px;display:block}
+  .muted{color:#777;font-size:12px}
+  input,button{padding:8px 12px;border-radius:6px;border:1px solid #ccc;font-size:14px}
+  button{background:#2563eb;color:#fff;border:0;cursor:pointer}
+  .row{display:flex;gap:10px;align-items:center;margin:8px 0}
+  table{border-collapse:collapse;width:100%}
+  td,th{border-bottom:1px solid #eee;padding:6px 8px;text-align:left}
+  #login{max-width:340px;margin:60px auto}
+  .hide{display:none}
+  label{display:inline-block;min-width:120px}
+</style>
+</head>
+<body>
+<header>dweb 后台监测 · AI-Ready Web</header>
+
+<div id="login" class="card">
+  <h3>🔐 登录</h3>
+  <p class="muted">查看监测数据与设置/修改窗口需要密码(密码文件与工具同目录)。</p>
+  <div class="row"><input id="pw" type="password" placeholder="后台密码" style="flex:1"></div>
+  <div class="row"><button id="btnLogin">登录</button><span id="loginMsg" class="muted"></span></div>
+</div>
+
+<div id="panel" class="wrap hide">
+  <div class="card">
+    <h3>📊 插件监测</h3>
+    <div class="grid" id="kpis"></div>
+    <p class="muted" id="updated"></p>
+  </div>
+  <div class="card">
+    <h3>🗂 等级分布(主索引)</h3>
+    <table id="grades"></table>
+  </div>
+  <div class="card">
+    <h3>⚙️ 设置与修改(密码保护)</h3>
+    <div class="row"><label>节点地址</label><input id="s_node" style="flex:1"></div>
+    <div class="row"><label>刷新秒数</label><input id="s_refresh" type="number" style="width:100px"></div>
+    <div class="row"><label>ERR 告警阈值%</label><input id="s_alert" type="number" style="width:100px"></div>
+    <div class="row"><button id="btnSave">保存设置</button><span id="saveMsg" class="muted"></span></div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+async function api(path,opt){const r=await fetch(path,opt);return r;}
+async function showLogin(msg){$("login").classList.remove("hide");$("panel").classList.add("hide");if(msg)$("loginMsg").textContent=msg;}
+async function loadMetrics(){
+  const r=await api("/metrics");
+  if(r.status===401){showLogin();return;}
+  const d=await r.json();
+  $("login").classList.add("hide");$("panel").classList.remove("hide");
+  const s=d.stats||{},gd=d.grade_dist||{};
+  const total=Object.values(gd).reduce((a,b)=>a+b,0)||1;
+  const err=gd["ERR"]||0;
+  $("kpis").innerHTML=`
+    <div class="kpi"><b>${s.downloads??'-'}</b>插件下载量(zip 获取)</div>
+    <div class="kpi"><b>${s.registered??'-'}</b>安装注册数</div>
+    <div class="kpi"><b>${s.feedbacks??'-'}</b>社区反馈数</div>
+    <div class="kpi"><b>${s.unique_feedback_pubs??'-'}</b>独立反馈身份</div>
+    <div class="kpi"><b>${s.metrics??'-'}</b>网速指标条</div>
+    <div class="kpi"><b>${Math.round(100*err/total)}%</b>ERR 占比</div>`;
+  $("updated").textContent="更新于 "+new Date((d.ts||0)*1000).toLocaleTimeString();
+  $("grades").innerHTML="<tr><th>等级</th><th>数量</th></tr>"+
+    Object.entries(gd).sort().map(([g,c])=>`<tr><td>${g}</td><td>${c}</td></tr>`).join("");
+  const st=await api("/settings");
+  if(st.ok!==false){const s2=await st.json();$("s_node").value=s2.node_endpoint||"";$("s_refresh").value=s2.refresh_sec||30;$("s_alert").value=s2.alert_err_pct||40;}
+}
+$("btnLogin").onclick=async()=>{
+  const r=await api("/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("pw").value})});
+  if(r.ok){loadMetrics();}else{showLogin("密码错误");}
+};
+$("btnSave").onclick=async()=>{
+  const r=await api("/settings",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({settings:{node_endpoint:$("s_node").value,refresh_sec:+$("s_refresh").value,alert_err_pct:+$("s_alert").value}})});
+  $("saveMsg").textContent=r.ok?"已保存 ✓":"保存失败";
+};
+loadMetrics();
+</script>
+</body>
+</html>

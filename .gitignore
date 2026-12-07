@@ -41,3 +41,6 @@ v2/update.json
 *.swp
 .DS_Store
 Thumbs.db
+# 后台监测工具:密码/运行时(勿提交)
+v2/admin/password.txt
+v2/admin/settings.json

@@ -17,6 +17,24 @@ from node import Node
 NODE = None
 METRICS = []   # 匿名站点级网速指标(内存聚合,可定期落盘)
 
+# 插件下载/安装统计(持久化,供后台监测工具读取)
+_NODE_STATS_FILE = os.path.expanduser("~/.config/dweb/node_stats.json")
+
+
+def _load_node_stats():
+    try:
+        return json.load(open(_NODE_STATS_FILE, encoding="utf-8"))
+    except Exception:
+        return {"registered": [], "downloads": 0}
+
+
+def _save_node_stats(s):
+    os.makedirs(os.path.dirname(_NODE_STATS_FILE), exist_ok=True)
+    json.dump(s, open(_NODE_STATS_FILE, "w", encoding="utf-8"))
+
+
+NODE_STATS = _load_node_stats()
+
 
 DEFAULT_IDENTITY = os.path.expanduser("~/.config/dweb/node_identity.json")
 
@@ -52,6 +70,33 @@ class Handler(BaseHTTPRequestHandler):
             if os.path.exists("update.json"):
                 return self._send(200, json.load(open("update.json", encoding="utf-8")))
             return self._send(404, {"error": "no update"})
+        if p == "/extension.zip":
+            NODE_STATS["downloads"] = NODE_STATS.get("downloads", 0) + 1
+            _save_node_stats(NODE_STATS)
+            import io
+            import zipfile
+            extdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extension")
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+                for root, _d, files in os.walk(extdir):
+                    for f in files:
+                        fp = os.path.join(root, f)
+                        zf.write(fp, os.path.relpath(fp, extdir))
+            data = buf.getvalue()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/zip")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        if p == "/stats":
+            return self._send(200, {
+                "registered": len(NODE_STATS.get("registered", [])),
+                "downloads": NODE_STATS.get("downloads", 0),
+                "feedbacks": len(NODE.feedbacks),
+                "unique_feedback_pubs": len({f["payload"]["node_pub"] for f in NODE.feedbacks}),
+                "metrics": len(METRICS),
+            })
         return self._send(404, {"error": "not found"})
 
     def do_POST(self):
@@ -73,6 +118,17 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(400, {"error": "bad json"})
             METRICS.extend(data.get("metrics", []))
             return self._send(200, {"accepted": len(data.get("metrics", []))})
+        if urlparse(self.path).path == "/register":
+            n = int(self.headers.get("Content-Length", 0))
+            try:
+                pub = json.loads(self.rfile.read(n)).get("pub")
+            except Exception:
+                return self._send(400, {"error": "bad json"})
+            reg = NODE_STATS.setdefault("registered", [])
+            if pub and pub not in reg:
+                reg.append(pub)
+                _save_node_stats(NODE_STATS)
+            return self._send(200, {"registered": len(reg)})
         return self._send(404, {"error": "not found"})
 
     def log_message(self, *args):
