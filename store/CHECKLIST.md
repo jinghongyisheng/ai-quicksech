@@ -11,21 +11,26 @@
 - [x] 截图(占位):`store/screenshots/`(1280×800;建议后续做更精美的宣传图)
 - [x] 本地真机 E2E 验证通过(加载/身份/采集/签名提交/popup)
 
-## 二、提交前待办(需用户确认/操作)
-- [ ] **权限最小化**:移除未使用的 `scripting`(见 PERMISSION_JUSTIFICATIONS)
-- [ ] **托管隐私政策**:把 PRIVACY_POLICY.md 发布为公开 URL(GitHub Pages / raw 链接)
-- [ ] **截图优化**:做 1–3 张精美宣传截图(1280×800 或 640×400)+ 可选 promo tile
-- [ ] **Chrome Web Store 开发者账号**:注册(一次性 $5)
-- [ ] **支持邮箱/URL**:填写
-- [ ] 数据使用披露表单:按 STORE_LISTING 的"数据使用披露"填写
-- [ ] 提交审核 → 等待 Google 审核通过
+## 二、提交前状态(2026-12-07 更新)
+- [x] **权限最小化**:已移除 `scripting`(permissions = storage / activeTab / alarms)
+- [x] **打包**:`store/dweb-extension-v0.1.0.zip`(9 文件,8.7KB,zip 内 manifest 校验一致)
+- [x] **隐私政策公开 URL**:https://github.com/jinghongyisheng/ai-quicksech/blob/main/store/PRIVACY_POLICY.md
+- [x] 列表文案 / 权限说明 / 截图(占位)就绪
+- [ ] 截图优化(可选,非阻塞):更精美宣传图 1280×800
+- [ ] **开发者账号**注册(一次性 $5)— 需用户
+- [ ] **支持邮箱/URL** — 需用户
+- [ ] **登录 dev console 上传+提交审核** — 需用户 Google 账号(我无法代登录)
 
-## 三、提交命令(批准后由用户/我执行)
-```
-# 1) 移除 scripting 后重新打包
-cd v2 && zip -r ../store/dweb-extension-v0.1.1.zip extension -x "*.DS_Store"
-# 2) 开发者后台 upload zip,填 listing,提交审核
-```
+## 三、上传提交步骤(用户执行,约 5 分钟)
+1. 登录/注册开发者后台:https://chrome.google.com/webstore/devconsole(一次性 $5)
+2. **Add new item** → 上传 `store/dweb-extension-v0.1.0.zip`
+3. 填名称/短摘要/完整描述(复制 `STORE_LISTING.md`)、类别 Tools、语言 中文
+4. Privacy policy URL 填上面公开链接;权限用途按 `PERMISSION_JUSTIFICATIONS.md` 逐条填
+5. 上传截图 `store/screenshots/`
+6. 数据使用披露:按 `STORE_LISTING.md`「数据使用披露」勾选
+7. **Submit for review** → 等 Google 审核(通常数天)
+
+> 可选自动化:若提供启用 Chrome Web Store API 的 Google OAuth client 凭证,我可改用上传 API 自动提交;否则按上面手动步骤。
 
 ## 四、风险/备注
 - 个人电脑自托管 .crx 会被 Chrome 拦截(见设计文档),**公网分发必须走商店**;
