@@ -3,13 +3,22 @@
 importScripts("crypto.js");
 
 // ==== 配置(部署时替换)======
-const NODE_ENDPOINTS = ["http://127.0.0.1:8787"];  // 节点列表(可加 frp 公网地址,依次尝试)
+const DEFAULT_ENDPOINTS = ["http://127.0.0.1:8787"];  // 默认节点
+// 多插件协同:可经 chrome.storage.local.nodeEndpoints 把不同插件实例指向不同对等节点
+async function endpoints() {
+  try {
+    const { nodeEndpoints } = await chrome.storage.local.get("nodeEndpoints");
+    if (Array.isArray(nodeEndpoints) && nodeEndpoints.length) return nodeEndpoints;
+  } catch (e) {}
+  return DEFAULT_ENDPOINTS;
+}
 const OWNER_PUB = "dee803047f401eca8dfe54ed3db6a981b8f81b391d0b4bb85a8df539d96bba78"; // owner 公钥:验升级签名
 
 // 轻量"问邻居":依次尝试节点列表,返回第一个可用的
 async function nodeFetch(path, opts) {
   let lastErr;
-  for (const base of NODE_ENDPOINTS) {
+  const eps = await endpoints();
+  for (const base of eps) {
     try { return await fetch(base + path, opts); } catch (e) { lastErr = e; }
   }
   throw lastErr || new Error("no node reachable");

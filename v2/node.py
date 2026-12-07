@@ -6,28 +6,50 @@
   · 演示/测试:进程内解析器(直接读其他 Node);
   · 真实 P2P:HTTP 解析器(问邻居节点的 /site/<domain> 接口,见 node_server.py)。
 """
+import json
+
 import aggregate
 import feedback
 import scan_node
 
 
 class Node:
-    def __init__(self, identity, neighbor_resolvers=None):
+    def __init__(self, identity, neighbor_resolvers=None, peers=None):
         self.id = identity
         self.pub = identity["pub"]
         self.neighbor_resolvers = neighbor_resolvers or []   # [fn(site)->records]
+        self.peers = peers or []           # 对等节点 URL 列表(gossip 协同)
         self.feedbacks = []        # 本节点持有(已验证)的签名反馈
         self.scans = {}            # domain -> 签名扫描
         self.revoked = set()       # owner 反滥用吊销的身份公钥
+        self._seen = set()         # 去重 (node_pub, nonce),防 gossip 回环
 
     # ---- 入库(均验签 + 查吊销)----
     def add_feedback(self, fb):
         if not feedback.verify_feedback(fb):
             return False
-        if fb["payload"]["node_pub"] in self.revoked:
+        p = fb["payload"]
+        if p.get("node_pub") in self.revoked:
             return False
+        key = (p.get("node_pub"), p.get("nonce"))
+        if key in self._seen:
+            return False                      # 已见过 → 不重复入库(防 gossip 回环)
+        self._seen.add(key)
         self.feedbacks.append(fb)
         return True
+
+    def gossip(self, fb):
+        """把新反馈转发给对等节点(多插件/多节点协同);失败忽略。"""
+        import urllib.request
+        body = json.dumps(fb).encode("utf-8")
+        for peer in self.peers:
+            try:
+                req = urllib.request.Request(
+                    peer.rstrip("/") + "/feedback", data=body,
+                    headers={"Content-Type": "application/json"})
+                urllib.request.urlopen(req, timeout=2).read()
+            except Exception:
+                pass
 
     def add_scan(self, signed):
         if not scan_node.verify_scan(signed):

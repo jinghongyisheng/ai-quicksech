@@ -18,7 +18,12 @@ NODE = None
 METRICS = []   # 匿名站点级网速指标(内存聚合,可定期落盘)
 
 
-def load_or_make_identity(path="node_identity.json"):
+DEFAULT_IDENTITY = os.path.expanduser("~/.config/dweb/node_identity.json")
+
+
+def load_or_make_identity(path=None):
+    path = path or DEFAULT_IDENTITY          # 私钥存私有目录,不进项目/仓库
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     if os.path.exists(path):
         return json.load(open(path, encoding="utf-8"))
     idt = C.gen_identity()
@@ -56,7 +61,10 @@ class Handler(BaseHTTPRequestHandler):
                 fb = json.loads(self.rfile.read(n))
             except Exception:
                 return self._send(400, {"error": "bad json"})
-            return self._send(200, {"accepted": NODE.add_feedback(fb)})
+            ok = NODE.add_feedback(fb)
+            if ok:
+                NODE.gossip(fb)          # 新反馈 → gossip 给对等节点(协同)
+            return self._send(200, {"accepted": ok})
         if urlparse(self.path).path == "/metrics":
             n = int(self.headers.get("Content-Length", 0))
             try:
@@ -76,8 +84,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8787)
     ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--peers", default="", help="对等节点URL,逗号分隔(gossip协同)")
     a = ap.parse_args()
-    NODE = Node(load_or_make_identity())
+    peers = [p.strip() for p in a.peers.split(",") if p.strip()]
+    NODE = Node(load_or_make_identity(), peers=peers)
     ThreadingHTTPServer((a.host, a.port), Handler).serve_forever()
 
 
