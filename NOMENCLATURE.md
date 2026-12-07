@@ -4,7 +4,7 @@
 | 对象 | 规范名 | 仓库 slug | 说明 |
 |---|---|---|---|
 | 品牌 / 主项目 | **AI-Ready Web**(中文:AI 友好搜索加速) | `ai-ready-web` | 扫描 + 合规路由 + 去中心网络 + 插件 |
-| 协议 / 子项目 | **DDX**(Direct Data eXchange) | `ddx` | AI↔AI 直连数据交换规范 |
+| 协议 / 子项目 | **DDX**(Direct Data eXchange) | `direct-data-exchange` | AI↔AI 直连数据交换规范 |
 | 中文别名 | AI 友好搜索加速 / 去中心 AI 访问网络 | — | 知乎/中文推广用 |
 
 > 旧名 `ai-quicksech`(拼写不清晰、损检索与信任)已 **Rename** 为 `ai-ready-web`(✅ 已完成)。
