@@ -70,6 +70,19 @@ python3 node_server.py --port 8787     # 跑对等节点
 # 插件:chrome://extensions → 开发者模式 → 加载 v2/extension/
 ```
 
+## 安装浏览器插件(无需谷歌账号)
+
+Chrome Web Store 发布需要 Google 账号;**无需谷歌账号**即可在 Chrome/Edge 安装使用:
+
+1. 下载/克隆本仓库(或仅下载 `store/dweb-extension-v0.1.0.zip` 并解压);
+2. Chrome 地址栏打开 `chrome://extensions`(Edge 用 `edge://extensions`);
+3. 右上角开启「**开发者模式**」;
+4. 点「**加载已解压的扩展程序**」,选择 `v2/extension/`(或解压出的目录);
+5. 完成,点工具栏图标即用。
+
+> 配套:本机运行节点服务 `v2/run_node.sh start`(或配置远程节点地址),插件即可连上协同网络。
+> 商店上架(自动更新/公开一键分发)需 Google 账号,**暂缓**;全部上架材料已备于 `store/`。
+
 ## 仓库结构
 
 ```
