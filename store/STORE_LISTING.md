@@ -8,7 +8,7 @@
   去中心 AI 友好度网络:评分网站对 AI 的友好度,签名反馈众包聚合,帮 AI 避开反爬源、优先走友好源。开源免费。
 - **类别**:Tools / Productivity
 - **语言**:简体中文(主)+ English
-- **主页/支持**:GitHub 仓库 `jinghongyisheng/ai-quicksech`
+- **主页/支持**:GitHub 仓库 `jinghongyisheng/ai-ready-web`
 
 ## 完整描述(中文)
 **AI-Ready Web (dweb)** 是一个去中心化的"AI 友好度"网络,帮助 AI 代理**顺畅、合规、低耗**地访问互联网。

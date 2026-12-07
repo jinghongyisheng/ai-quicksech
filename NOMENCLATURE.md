@@ -7,7 +7,7 @@
 | 协议 / 子项目 | **DDX**(Direct Data eXchange) | `ddx` | AI↔AI 直连数据交换规范 |
 | 中文别名 | AI 友好搜索加速 / 去中心 AI 访问网络 | — | 知乎/中文推广用 |
 
-> 弃用 `ai-quicksech`(拼写不清晰、损检索与信任)→ 建议 GitHub Rename 为 `ai-ready-web`。
+> 旧名 `ai-quicksech`(拼写不清晰、损检索与信任)已 **Rename** 为 `ai-ready-web`(✅ 已完成)。
 
 ## 二、检索 / 发现策略(SEO + GEO/AEO)
 - **仓库 description(建议)**:
@@ -17,13 +17,9 @@
 - **README 关键词**自然覆盖:"加快 AI 搜索 / 大模型搜索加速 / AI agent 数据交换 / 去中心"。
 - **知乎推广**:[docs/zhihu_promo.md](docs/zhihu_promo.md)(中文关键词优化稿,可直接粘贴)。
 
-## 三、改名步骤(GitHub,需你操作)
-1. 仓库 → **Settings → General → Repository name**:`ai-quicksech` → `ai-ready-web` → **Rename**;
-2. GitHub 自动重定向旧地址;本地更新 remote:
-   ```bash
-   git remote set-url origin git@github.com:jinghongyisheng/ai-ready-web.git
-   ```
-3. FUNDING/README/card 内 raw 链接中的仓库名随之更新(我可代改)。
+## 三、改名(已完成 ✅)
+- 仓库已 Rename:`ai-quicksech` → `ai-ready-web`(GitHub 自动重定向旧地址);
+- 本地 remote 已更新;FUNDING / store / README 的 raw 链接已同步为 `ai-ready-web`。
 
 ## 四、让"大家用我的规范"
 - [ddx/SPEC.md](ddx/SPEC.md) 为**开放规范**(含一致性要求 §9 + 参考实现);

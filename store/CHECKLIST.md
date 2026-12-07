@@ -16,7 +16,7 @@
 ## 二、提交前状态(2026-12-07 更新)
 - [x] **权限最小化**:已移除 `scripting`(permissions = storage / activeTab / alarms)
 - [x] **打包**:`store/dweb-extension-v0.1.0.zip`(9 文件,8.7KB,zip 内 manifest 校验一致)
-- [x] **隐私政策公开 URL**:https://github.com/jinghongyisheng/ai-quicksech/blob/main/store/PRIVACY_POLICY.md
+- [x] **隐私政策公开 URL**:https://github.com/jinghongyisheng/ai-ready-web/blob/main/store/PRIVACY_POLICY.md
 - [x] 列表文案 / 权限说明 / 截图(占位)就绪
 - [ ] 截图优化(可选,非阻塞):更精美宣传图 1280×800
 - [ ] **开发者账号**注册(一次性 $5)— 需用户
