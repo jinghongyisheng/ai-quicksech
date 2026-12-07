@@ -1,0 +1,1462 @@
+[
+ {
+  "domain": "docs.anthropic.com",
+  "category": "ai_docs",
+  "note": "已知 llms.txt+MCP,A 级标杆候选"
+ },
+ {
+  "domain": "exa.ai",
+  "category": "ai_search_api",
+  "note": "已知 llms.txt"
+ },
+ {
+  "domain": "llmstxt.org",
+  "category": "ai_standard",
+  "note": "llms.txt 标准站"
+ },
+ {
+  "domain": "modelcontextprotocol.io",
+  "category": "ai_standard",
+  "note": "MCP 官方文档"
+ },
+ {
+  "domain": "jina.ai",
+  "category": "ai_search_api",
+  "note": "Jina Reader"
+ },
+ {
+  "domain": "tavily.com",
+  "category": "ai_search_api",
+  "note": "LLM 搜索 API"
+ },
+ {
+  "domain": "searxng.org",
+  "category": "search_engine",
+  "note": "开源元搜索"
+ },
+ {
+  "domain": "github.com",
+  "category": "dev_platform",
+  "note": "代码托管,有官方 API"
+ },
+ {
+  "domain": "docs.github.com",
+  "category": "dev_docs",
+  "note": "GitHub 文档"
+ },
+ {
+  "domain": "platform.openai.com",
+  "category": "ai_docs",
+  "note": "OpenAI 平台文档"
+ },
+ {
+  "domain": "stripe.com",
+  "category": "dev_docs",
+  "note": "支付文档,有 llms.txt 传闻"
+ },
+ {
+  "domain": "tailwindcss.com",
+  "category": "dev_docs",
+  "note": "前端文档"
+ },
+ {
+  "domain": "nextjs.org",
+  "category": "dev_docs",
+  "note": "框架文档"
+ },
+ {
+  "domain": "react.dev",
+  "category": "dev_docs",
+  "note": "框架文档"
+ },
+ {
+  "domain": "developer.mozilla.org",
+  "category": "dev_docs",
+  "note": "MDN"
+ },
+ {
+  "domain": "mintlify.com",
+  "category": "dev_docs",
+  "note": "文档工具"
+ },
+ {
+  "domain": "vercel.com",
+  "category": "dev_platform",
+  "note": "前端平台"
+ },
+ {
+  "domain": "python.org",
+  "category": "general",
+  "note": "语言官网"
+ },
+ {
+  "domain": "news.ycombinator.com",
+  "category": "community",
+  "note": "简单 HTML 基线"
+ },
+ {
+  "domain": "en.wikipedia.org",
+  "category": "general",
+  "note": "参考百科(AI 政策观察)"
+ },
+ {
+  "domain": "reddit.com",
+  "category": "social",
+  "note": "诉讼型/反爬候选"
+ },
+ {
+  "domain": "stackoverflow.com",
+  "category": "qa",
+  "note": "反爬候选"
+ },
+ {
+  "domain": "medium.com",
+  "category": "community",
+  "note": "付费墙/Cloudflare 候选"
+ },
+ {
+  "domain": "nytimes.com",
+  "category": "paywall_media",
+  "note": "付费墙+诉讼"
+ },
+ {
+  "domain": "wsj.com",
+  "category": "paywall_media",
+  "note": "付费墙"
+ },
+ {
+  "domain": "quora.com",
+  "category": "qa",
+  "note": "社区"
+ },
+ {
+  "domain": "linkedin.com",
+  "category": "social_login",
+  "note": "登录墙"
+ },
+ {
+  "domain": "zhihu.com",
+  "category": "cn_platform",
+  "note": "中文登录墙"
+ },
+ {
+  "domain": "xiaohongshu.com",
+  "category": "cn_platform",
+  "note": "中文登录墙"
+ },
+ {
+  "domain": "openai.com",
+  "category": "ai_company",
+  "note": "OpenAI 主站"
+ },
+ {
+  "domain": "anthropic.com",
+  "category": "ai_company",
+  "note": "Anthropic 主站"
+ },
+ {
+  "domain": "deepmind.com",
+  "category": "ai_company",
+  "note": "Google DeepMind"
+ },
+ {
+  "domain": "mistral.ai",
+  "category": "ai_company",
+  "note": "Mistral"
+ },
+ {
+  "domain": "cohere.com",
+  "category": "ai_company",
+  "note": "Cohere"
+ },
+ {
+  "domain": "huggingface.co",
+  "category": "ai_platform",
+  "note": "HuggingFace 模型社区"
+ },
+ {
+  "domain": "perplexity.ai",
+  "category": "ai_product",
+  "note": "Perplexity AI 搜索"
+ },
+ {
+  "domain": "character.ai",
+  "category": "ai_product",
+  "note": "Character.AI"
+ },
+ {
+  "domain": "midjourney.com",
+  "category": "ai_product",
+  "note": "Midjourney"
+ },
+ {
+  "domain": "stability.ai",
+  "category": "ai_company",
+  "note": "Stability AI"
+ },
+ {
+  "domain": "deepseek.com",
+  "category": "ai_company_cn",
+  "note": "DeepSeek 深度求索"
+ },
+ {
+  "domain": "zhipu.ai",
+  "category": "ai_company_cn",
+  "note": "智谱 AI"
+ },
+ {
+  "domain": "moonshot.cn",
+  "category": "ai_company_cn",
+  "note": "月之暗面 Kimi"
+ },
+ {
+  "domain": "01.ai",
+  "category": "ai_company_cn",
+  "note": "零一万物 Yi"
+ },
+ {
+  "domain": "baichuan-ai.com",
+  "category": "ai_company_cn",
+  "note": "百川智能"
+ },
+ {
+  "domain": "volcengine.com",
+  "category": "ai_platform_cn",
+  "note": "火山引擎(字节)"
+ },
+ {
+  "domain": "baidu.com",
+  "category": "cn_platform",
+  "note": "百度/文心"
+ },
+ {
+  "domain": "aliyun.com",
+  "category": "cn_platform",
+  "note": "阿里云/通义"
+ },
+ {
+  "domain": "cloud.tencent.com",
+  "category": "cn_platform",
+  "note": "腾讯云/混元"
+ },
+ {
+  "domain": "gitlab.com",
+  "category": "dev_platform",
+  "note": "GitLab"
+ },
+ {
+  "domain": "npmjs.com",
+  "category": "dev_registry",
+  "note": "npm"
+ },
+ {
+  "domain": "pypi.org",
+  "category": "dev_registry",
+  "note": "PyPI"
+ },
+ {
+  "domain": "hub.docker.com",
+  "category": "dev_registry",
+  "note": "Docker Hub"
+ },
+ {
+  "domain": "postman.com",
+  "category": "dev_tool",
+  "note": "Postman"
+ },
+ {
+  "domain": "swagger.io",
+  "category": "dev_tool",
+  "note": "Swagger/OpenAPI"
+ },
+ {
+  "domain": "learn.microsoft.com",
+  "category": "dev_docs",
+  "note": "微软文档"
+ },
+ {
+  "domain": "cloud.google.com",
+  "category": "dev_docs",
+  "note": "Google Cloud 文档"
+ },
+ {
+  "domain": "developer.apple.com",
+  "category": "dev_docs",
+  "note": "Apple 开发者"
+ },
+ {
+  "domain": "w3.org",
+  "category": "standard",
+  "note": "W3C"
+ },
+ {
+  "domain": "json-schema.org",
+  "category": "standard",
+  "note": "JSON Schema"
+ },
+ {
+  "domain": "readthedocs.io",
+  "category": "docs_platform",
+  "note": "ReadTheDocs"
+ },
+ {
+  "domain": "arxiv.org",
+  "category": "academic",
+  "note": "arXiv 预印本"
+ },
+ {
+  "domain": "researchgate.net",
+  "category": "academic",
+  "note": "ResearchGate"
+ },
+ {
+  "domain": "semanticscholar.org",
+  "category": "academic",
+  "note": "Semantic Scholar"
+ },
+ {
+  "domain": "ssrn.com",
+  "category": "academic",
+  "note": "SSRN"
+ },
+ {
+  "domain": "wikidata.org",
+  "category": "reference",
+  "note": "Wikidata"
+ },
+ {
+  "domain": "36kr.com",
+  "category": "cn_news",
+  "note": "36氪"
+ },
+ {
+  "domain": "huxiu.com",
+  "category": "cn_news",
+  "note": "虎嗅"
+ },
+ {
+  "domain": "infoq.cn",
+  "category": "cn_dev",
+  "note": "InfoQ 中文"
+ },
+ {
+  "domain": "csdn.net",
+  "category": "cn_dev",
+  "note": "CSDN"
+ },
+ {
+  "domain": "juejin.cn",
+  "category": "cn_dev",
+  "note": "掘金"
+ },
+ {
+  "domain": "segmentfault.com",
+  "category": "cn_dev",
+  "note": "SegmentFault"
+ },
+ {
+  "domain": "oschina.net",
+  "category": "cn_dev",
+  "note": "开源中国"
+ },
+ {
+  "domain": "cnblogs.com",
+  "category": "cn_dev",
+  "note": "博客园"
+ },
+ {
+  "domain": "bbc.com",
+  "category": "news",
+  "note": "BBC"
+ },
+ {
+  "domain": "reuters.com",
+  "category": "news",
+  "note": "路透"
+ },
+ {
+  "domain": "theguardian.com",
+  "category": "news",
+  "note": "卫报"
+ },
+ {
+  "domain": "bloomberg.com",
+  "category": "news",
+  "note": "彭博"
+ },
+ {
+  "domain": "weibo.com",
+  "category": "cn_social",
+  "note": "微博"
+ },
+ {
+  "domain": "douyin.com",
+  "category": "cn_social",
+  "note": "抖音"
+ },
+ {
+  "domain": "bilibili.com",
+  "category": "cn_video",
+  "note": "哔哩哔哩"
+ },
+ {
+  "domain": "v2ex.com",
+  "category": "cn_community",
+  "note": "V2EX"
+ },
+ {
+  "domain": "x.com",
+  "category": "social",
+  "note": "X/Twitter"
+ },
+ {
+  "domain": "instagram.com",
+  "category": "social",
+  "note": "Instagram"
+ },
+ {
+  "domain": "tiktok.com",
+  "category": "social",
+  "note": "TikTok"
+ },
+ {
+  "domain": "discord.com",
+  "category": "community",
+  "note": "Discord"
+ },
+ {
+  "domain": "telegram.org",
+  "category": "community",
+  "note": "Telegram"
+ },
+ {
+  "domain": "amazon.com",
+  "category": "ecommerce",
+  "note": "Amazon"
+ },
+ {
+  "domain": "taobao.com",
+  "category": "ecommerce_cn",
+  "note": "淘宝"
+ },
+ {
+  "domain": "jd.com",
+  "category": "ecommerce_cn",
+  "note": "京东"
+ },
+ {
+  "domain": "tmall.com",
+  "category": "ecommerce_cn",
+  "note": "天猫"
+ },
+ {
+  "domain": "aliexpress.com",
+  "category": "ecommerce",
+  "note": "AliExpress"
+ },
+ {
+  "domain": "1688.com",
+  "category": "ecommerce_cn",
+  "note": "1688"
+ },
+ {
+  "domain": "notion.so",
+  "category": "saas",
+  "note": "Notion"
+ },
+ {
+  "domain": "figma.com",
+  "category": "saas",
+  "note": "Figma"
+ },
+ {
+  "domain": "canva.com",
+  "category": "saas",
+  "note": "Canva"
+ },
+ {
+  "domain": "slack.com",
+  "category": "saas",
+  "note": "Slack"
+ },
+ {
+  "domain": "atlassian.com",
+  "category": "saas",
+  "note": "Atlassian"
+ },
+ {
+  "domain": "shopify.com",
+  "category": "saas",
+  "note": "Shopify"
+ },
+ {
+  "domain": "pinecone.io",
+  "category": "ai_infra",
+  "note": "Pinecone 向量库"
+ },
+ {
+  "domain": "weaviate.io",
+  "category": "ai_infra",
+  "note": "Weaviate 向量库"
+ },
+ {
+  "domain": "milvus.io",
+  "category": "ai_infra",
+  "note": "Milvus 向量库"
+ },
+ {
+  "domain": "chroma.dev",
+  "category": "ai_infra",
+  "note": "Chroma 向量库"
+ },
+ {
+  "domain": "elasticsearch.com",
+  "category": "ai_infra",
+  "note": "Elastic"
+ },
+ {
+  "domain": "langchain.com",
+  "category": "ai_framework",
+  "note": "LangChain"
+ },
+ {
+  "domain": "crewai.com",
+  "category": "ai_framework",
+  "note": "CrewAI"
+ },
+ {
+  "domain": "dify.ai",
+  "category": "ai_framework",
+  "note": "Dify"
+ },
+ {
+  "domain": "claude.ai",
+  "category": "ai_product",
+  "note": ""
+ },
+ {
+  "domain": "chatgpt.com",
+  "category": "ai_product",
+  "note": ""
+ },
+ {
+  "domain": "gemini.google.com",
+  "category": "ai_product",
+  "note": ""
+ },
+ {
+  "domain": "copilot.microsoft.com",
+  "category": "ai_product",
+  "note": ""
+ },
+ {
+  "domain": "groq.com",
+  "category": "ai_infra",
+  "note": ""
+ },
+ {
+  "domain": "together.ai",
+  "category": "ai_infra",
+  "note": ""
+ },
+ {
+  "domain": "replicate.com",
+  "category": "ai_infra",
+  "note": ""
+ },
+ {
+  "domain": "fal.ai",
+  "category": "ai_infra",
+  "note": ""
+ },
+ {
+  "domain": "elevenlabs.io",
+  "category": "ai_product",
+  "note": ""
+ },
+ {
+  "domain": "suno.ai",
+  "category": "ai_product",
+  "note": ""
+ },
+ {
+  "domain": "udio.com",
+  "category": "ai_product",
+  "note": ""
+ },
+ {
+  "domain": "luma.ai",
+  "category": "ai_product",
+  "note": ""
+ },
+ {
+  "domain": "pika.art",
+  "category": "ai_product",
+  "note": ""
+ },
+ {
+  "domain": "leonardo.ai",
+  "category": "ai_product",
+  "note": ""
+ },
+ {
+  "domain": "ideogram.ai",
+  "category": "ai_product",
+  "note": ""
+ },
+ {
+  "domain": "runway.ml",
+  "category": "ai_product",
+  "note": ""
+ },
+ {
+  "domain": "minimaxi.com",
+  "category": "ai_company_cn",
+  "note": ""
+ },
+ {
+  "domain": "stepfun.com",
+  "category": "ai_company_cn",
+  "note": ""
+ },
+ {
+  "domain": "sensetime.cn",
+  "category": "ai_company_cn",
+  "note": ""
+ },
+ {
+  "domain": "cloudwalk.cn",
+  "category": "ai_company_cn",
+  "note": ""
+ },
+ {
+  "domain": "docs.python.org",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "nodejs.org",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "deno.land",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "go.dev",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "rust-lang.org",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "kotlinlang.org",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "swift.org",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "ruby-lang.org",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "php.net",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "laravel.com",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "djangoproject.com",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "spring.io",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "nuxt.com",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "vuejs.org",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "svelte.dev",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "angular.io",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "typescriptlang.org",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "eslint.org",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "prettier.io",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "vitejs.dev",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "webpack.js.org",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "babeljs.io",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "redux.js.org",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "jestjs.io",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "vitest.dev",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "bun.sh",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "golang.org",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "expressjs.com",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "fastify.io",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "nestjs.com",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "symfony.com",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "rubyonrails.org",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "codeigniter.com",
+  "category": "dev_docs",
+  "note": ""
+ },
+ {
+  "domain": "cnn.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "apnews.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "washingtonpost.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "ft.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "economist.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "forbes.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "techcrunch.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "theverge.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "arstechnica.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "wired.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "engadget.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "mashable.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "venturebeat.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "zdnet.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "theregister.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "lobste.rs",
+  "category": "community",
+  "note": ""
+ },
+ {
+  "domain": "dev.to",
+  "category": "community",
+  "note": ""
+ },
+ {
+  "domain": "hashnode.dev",
+  "category": "community",
+  "note": ""
+ },
+ {
+  "domain": "substack.com",
+  "category": "community",
+  "note": ""
+ },
+ {
+  "domain": "theatlantic.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "newyorker.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "time.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "newsweek.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "usatoday.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "latimes.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "independent.co.uk",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "telegraph.co.uk",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "timesofindia.indiatimes.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "japantimes.co.jp",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "scmp.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "straitstimes.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "aljazeera.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "dw.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "france24.com",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "nhk.or.jp",
+  "category": "news",
+  "note": ""
+ },
+ {
+  "domain": "ifanr.com",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "sspai.com",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "cyzone.cn",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "jiqizhixin.com",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "qbitai.com",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "leiphone.com",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "sina.com.cn",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "sohu.com",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "163.com",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "qq.com",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "people.com.cn",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "xinhuanet.com",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "chinadaily.com.cn",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "eastmoney.com",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "yicai.com",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "jiemian.com",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "thepaper.cn",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "guancha.cn",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "hk01.com",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "udn.com.tw",
+  "category": "cn_news",
+  "note": ""
+ },
+ {
+  "domain": "facebook.com",
+  "category": "social",
+  "note": ""
+ },
+ {
+  "domain": "pinterest.com",
+  "category": "social",
+  "note": ""
+ },
+ {
+  "domain": "tumblr.com",
+  "category": "social",
+  "note": ""
+ },
+ {
+  "domain": "threads.net",
+  "category": "social",
+  "note": ""
+ },
+ {
+  "domain": "mastodon.social",
+  "category": "community",
+  "note": ""
+ },
+ {
+  "domain": "bluesky.social",
+  "category": "community",
+  "note": ""
+ },
+ {
+  "domain": "douban.com",
+  "category": "cn_social",
+  "note": ""
+ },
+ {
+  "domain": "tianya.cn",
+  "category": "cn_community",
+  "note": ""
+ },
+ {
+  "domain": "linux.do",
+  "category": "cn_community",
+  "note": ""
+ },
+ {
+  "domain": "hostloc.com",
+  "category": "cn_community",
+  "note": ""
+ },
+ {
+  "domain": "4chan.org",
+  "category": "community",
+  "note": ""
+ },
+ {
+  "domain": "ok.ru",
+  "category": "social",
+  "note": ""
+ },
+ {
+  "domain": "vk.com",
+  "category": "social",
+  "note": ""
+ },
+ {
+  "domain": "youtube.com",
+  "category": "media",
+  "note": ""
+ },
+ {
+  "domain": "twitch.tv",
+  "category": "media",
+  "note": ""
+ },
+ {
+  "domain": "vimeo.com",
+  "category": "media",
+  "note": ""
+ },
+ {
+  "domain": "dailymotion.com",
+  "category": "media",
+  "note": ""
+ },
+ {
+  "domain": "netflix.com",
+  "category": "media",
+  "note": ""
+ },
+ {
+  "domain": "spotify.com",
+  "category": "media",
+  "note": ""
+ },
+ {
+  "domain": "soundcloud.com",
+  "category": "media",
+  "note": ""
+ },
+ {
+  "domain": "apple.com",
+  "category": "media",
+  "note": ""
+ },
+ {
+  "domain": "microsoft.com",
+  "category": "media",
+  "note": ""
+ },
+ {
+  "domain": "samsung.com",
+  "category": "media",
+  "note": ""
+ },
+ {
+  "domain": "sony.com",
+  "category": "media",
+  "note": ""
+ },
+ {
+  "domain": "huawei.com",
+  "category": "media",
+  "note": ""
+ },
+ {
+  "domain": "xiaomi.com",
+  "category": "media",
+  "note": ""
+ },
+ {
+  "domain": "ebay.com",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "etsy.com",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "walmart.com",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "target.com",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "costco.com",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "bestbuy.com",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "alibaba.com",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "made-in-china.com",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "dhgate.com",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "shein.com",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "temu.com",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "shopee.sg",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "lazada.co.id",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "flipkart.com",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "amazon.in",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "mercadolivre.com.br",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "ozon.com",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "rakuten.co.jp",
+  "category": "ecommerce",
+  "note": ""
+ },
+ {
+  "domain": "britannica.com",
+  "category": "reference",
+  "note": ""
+ },
+ {
+  "domain": "wolframalpha.com",
+  "category": "reference",
+  "note": ""
+ },
+ {
+  "domain": "khanacademy.org",
+  "category": "edu",
+  "note": ""
+ },
+ {
+  "domain": "coursera.org",
+  "category": "edu",
+  "note": ""
+ },
+ {
+  "domain": "edx.org",
+  "category": "edu",
+  "note": ""
+ },
+ {
+  "domain": "udemy.com",
+  "category": "edu",
+  "note": ""
+ },
+ {
+  "domain": "codecademy.com",
+  "category": "edu",
+  "note": ""
+ },
+ {
+  "domain": "freecodecamp.org",
+  "category": "edu",
+  "note": ""
+ },
+ {
+  "domain": "mit.edu",
+  "category": "edu",
+  "note": ""
+ },
+ {
+  "domain": "stanford.edu",
+  "category": "edu",
+  "note": ""
+ },
+ {
+  "domain": "harvard.edu",
+  "category": "edu",
+  "note": ""
+ },
+ {
+  "domain": "pubmed.ncbi.nlm.nih.gov",
+  "category": "reference",
+  "note": ""
+ },
+ {
+  "domain": "nih.gov",
+  "category": "reference",
+  "note": ""
+ },
+ {
+  "domain": "who.int",
+  "category": "reference",
+  "note": ""
+ },
+ {
+  "domain": "un.org",
+  "category": "reference",
+  "note": ""
+ },
+ {
+  "domain": "worldbank.org",
+  "category": "reference",
+  "note": ""
+ },
+ {
+  "domain": "imf.org",
+  "category": "reference",
+  "note": ""
+ },
+ {
+  "domain": "oecd.org",
+  "category": "reference",
+  "note": ""
+ },
+ {
+  "domain": "nasa.gov",
+  "category": "reference",
+  "note": ""
+ },
+ {
+  "domain": "noaa.gov",
+  "category": "reference",
+  "note": ""
+ },
+ {
+  "domain": "whitehouse.gov",
+  "category": "reference",
+  "note": ""
+ },
+ {
+  "domain": "gov.cn",
+  "category": "reference",
+  "note": ""
+ },
+ {
+  "domain": "europa.eu",
+  "category": "reference",
+  "note": ""
+ },
+ {
+  "domain": "bitbucket.org",
+  "category": "dev_platform",
+  "note": ""
+ },
+ {
+  "domain": "sourceforge.net",
+  "category": "dev_platform",
+  "note": ""
+ },
+ {
+  "domain": "maven.org",
+  "category": "dev_registry",
+  "note": ""
+ },
+ {
+  "domain": "nuget.org",
+  "category": "dev_registry",
+  "note": ""
+ },
+ {
+  "domain": "cocoapods.org",
+  "category": "dev_registry",
+  "note": ""
+ },
+ {
+  "domain": "packagist.org",
+  "category": "dev_registry",
+  "note": ""
+ },
+ {
+  "domain": "crates.io",
+  "category": "dev_registry",
+  "note": ""
+ },
+ {
+  "domain": "rubygems.org",
+  "category": "dev_registry",
+  "note": ""
+ },
+ {
+  "domain": "gitee.com",
+  "category": "dev_platform",
+  "note": ""
+ },
+ {
+  "domain": "gitcode.com",
+  "category": "dev_platform",
+  "note": ""
+ },
+ {
+  "domain": "codeberg.org",
+  "category": "dev_platform",
+  "note": ""
+ }
+]
