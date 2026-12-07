@@ -11,6 +11,12 @@
 
 > 把仓库地址里的 `your-user/ai-ready-web` 替换成你的实际仓库名,徽章即可生效。
 
+## 💚 接受赠送(微信赞赏码)
+
+开源免费,仅接受赠送。**微信扫码赞赏**(晓东):
+
+![晓东的微信赞赏码](assets/reward_qrcode.png)
+
 ---
 
 ## English Overview

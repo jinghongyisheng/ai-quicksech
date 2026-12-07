@@ -84,6 +84,17 @@ class H(BaseHTTPRequestHandler):
         p = urlparse(self.path).path
         if p in ("/", "/index.html"):
             return self._send(200, open(DASH, encoding="utf-8").read(), "text/html; charset=utf-8")
+        if p == "/reward.png":
+            q = os.path.abspath(os.path.join(HERE, "..", "..", "assets", "reward_qrcode.png"))
+            if os.path.exists(q):
+                data = open(q, "rb").read()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
+            return self._send(404, {"error": "no qr"})
         if p == "/metrics":
             if not self._authed():
                 return self._send(401, {"error": "unauthorized"})
