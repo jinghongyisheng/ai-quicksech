@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python deps
+        run: python -m pip install --upgrade requests cryptography
+
+      - name: Python syntax check
+        run: |
+          python -m py_compile \
+            scanner/scanner.py scanner/router.py scanner/mcp_server.py scanner/regrade.py \
+            v2/dweb_crypto.py v2/feedback.py v2/aggregate.py v2/owner_trust.py \
+            v2/scan_node.py v2/node.py v2/node_server.py v2/owner_keygen.py v2/demo.py
+
+      - name: V2 decentralized demo (end-to-end)
+        working-directory: v2
+        run: python3 demo.py
+
+      - name: Extension JS syntax check
+        run: |
+          for f in v2/extension/*.js; do
+            echo "checking $f"; node --check "$f"
+          done
+
+      - name: Manifest validity
+        run: python3 -c "import json;json.load(open('v2/extension/manifest.json'));print('manifest OK')"

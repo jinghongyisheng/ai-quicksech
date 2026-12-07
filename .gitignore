@@ -1,0 +1,43 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Node / 扩展构建 ----
+node_modules/
+.output/
+*.crx
+*.pem
+*.key
+
+# ---- 🔐 密钥与身份(绝不可提交!)----
+owner_key.json
+node_identity.json
+*_identity.json
+*.private
+secrets/
+.env
+.env.*
+
+# ---- 扫描/节点数据产物(可按需保留报告)----
+scanner/output/
+scanner/output_*/
+v2/output/
+v2/update.json
+*.log
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

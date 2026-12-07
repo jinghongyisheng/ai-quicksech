@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  body{width:330px;font:13px/1.5 system-ui,sans-serif;margin:0;padding:12px;color:#222}
+  h3{margin:0 0 6px;font-size:15px}
+  .muted{color:#777;font-size:12px}
+  .row{margin:8px 0}
+  .stars span{font-size:24px;cursor:pointer;color:#bbb}
+  .stars span.on{color:#f5a623}
+  button{padding:6px 12px;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+  button.ghost{background:#eee;color:#333}
+  a{color:#2563eb}
+  .step{display:none}.step.on{display:block}
+  label{display:block;margin:5px 0}
+  select{width:100%}
+  .badge{padding:1px 7px;border-radius:9px;font-size:12px}
+</style>
+</head>
+<body>
+<h3>AI-Ready Web <span class="muted">v0.1 · 去中心</span></h3>
+<div id="status" class="muted">读取当前站点…</div>
+<div id="score" class="row"></div>
+
+<div id="form" class="row">
+  <div class="step on" id="s0">
+    <b>① 授权</b>
+    <label><input type="checkbox" id="consent">
+      我同意<b>匿名</b>采集本站点的访问耗时与我的评分,用于公共 AI 友好度指数(可随时关闭、可卸载)</label>
+  </div>
+  <div class="step" id="s1">
+    <b>② 体验</b>
+    <label>这个站对 AI 访问友好吗?
+      <select id="q_friendly"><option value="">—</option><option>友好</option><option>一般</option><option>不友好/拦截</option></select></label>
+    <label>遇到的阻力?
+      <select id="q_friction"><option value="">—</option><option>无</option><option>验证码</option><option>登录墙</option><option>付费墙</option><option>加载慢</option></select></label>
+  </div>
+  <div class="step" id="s2">
+    <b>③ 评分</b>
+    <div class="stars" id="stars"></div>
+  </div>
+  <div class="row">
+    <button id="next">下一步</button>
+    <button id="submit" style="display:none">签名并提交</button>
+  </div>
+  <div class="muted" id="formmsg"></div>
+</div>
+
+<div class="row"><label><input type="checkbox" id="collect" checked> 采集本站访问网速(匿名站点级)</label></div>
+<div class="row muted">
+  开源免费 · <a href="https://afdian.net/" target="_blank" rel="noreferrer">❤ 捐赠支持</a> ·
+  <span id="ver"></span>
+</div>
+
+<script src="crypto.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+name: "✨ 功能建议"
+description: 提出一个新功能或改进
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢建议!请确保功能**符合合规红线**:不绕过任何访问控制、数据最小化、尊重站点意愿。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 这个功能解决什么问题?
+      description: 描述痛点/场景
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 你期望的方案
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 备选方案
+  - type: dropdown
+    id: component
+    attributes:
+      label: 相关组件
+      options:
+        - V1 扫描器 / 路由
+        - V2 去中心核心 / 节点
+        - 浏览器插件
+        - 指数 / 清单 / API
+        - 文档 / 其他
+  - type: checkboxes
+    id: compliance
+    attributes:
+      label: 合规确认
+      options:
+        - label: 此功能**不**涉及绕过访问控制 / 穿透反 AI 机制
+          required: true
+        - label: 此功能遵守数据最小化与隐私(opt-in / 可关 / 可卸载)
+          required: true

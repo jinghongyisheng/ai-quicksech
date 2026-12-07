@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "🔐 安全漏洞(私密报告)"
+    url: https://github.com/your-user/ai-ready-web/blob/main/SECURITY.md
+    about: 安全漏洞请务必走私密渠道,不要公开 issue
+  - name: "💬 使用问题 / 讨论"
+    url: https://github.com/your-user/ai-ready-web/discussions
+    about: 使用疑问、方案讨论请到 Discussions

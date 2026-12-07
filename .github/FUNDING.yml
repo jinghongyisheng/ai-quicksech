@@ -1,0 +1,13 @@
+# 捐赠配置(本项目仅靠捐赠维持,无付费功能)
+# 把这些占位替换成你的账号即可生效。
+
+# GitHub Sponsors(国际)
+github: [your-user]
+
+# 爱发电(国内创作者赞助)—— 填入你的 afdian 主页
+custom: ["https://afdian.net/a/your-user"]
+
+# 可选:其他国际平台
+# liberapay: your-user
+# open_collective: your-project
+# patreon: your-user
