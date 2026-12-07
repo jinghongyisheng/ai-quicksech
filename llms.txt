@@ -1,0 +1,19 @@
+# AI-Ready Web (dweb)
+
+> 开源的 **AI 友好搜索加速** 与去中心 AI 访问网络:扫描网站 AI 友好度(绿/红名单)、合规 MCP 路由、去中心众包评分;子项目 **DDX** 提供 AI↔AI 直连数据交换规范。目标:让 AI / 大模型搜索**更快、更合规**。
+
+## 核心能力
+- **AI 友好度扫描 + 双面清单**(绿/红名单),106+ 站机器实证;
+- **合规路由 MCP**:`friendly_fetch` / `friendly_search`(先查索引再抓,红名单只避坑不穿透);
+- **去中心众包评分**:Ed25519 签名反馈 + 贝叶斯/Wilson 聚合 + 透明同意层;
+- **DDX**:AI↔AI 直连数据交换规范(加密 + 签名 + CID)。
+
+## 文档
+- [README](./README.md):项目总览
+- [SPEC(DDX 规范)](./ddx/SPEC.md):AI↔AI 直连数据交换
+- [可行性研究报告](./可行性研究报告.md)
+- [AI 友好度双面清单](./AI友好度双面清单.md)
+- [命名与检索规范](./NOMENCLATURE.md)
+
+## 关键词
+AI 搜索加速, 大模型搜索加速, LLM search speed, AI agent, MCP, A2A, 去中心, 开源, AI 友好度, DDX, chrome-extension

@@ -89,9 +89,17 @@ Chrome Web Store 发布需要 Google 账号;**无需谷歌账号**即可在 Chro
 > 配套:本机运行节点服务 `v2/run_node.sh start`(或配置远程节点地址),插件即可连上协同网络。
 > 商店上架(自动更新/公开一键分发)需 Google 账号,**暂缓**;全部上架材料已备于 `store/`。
 
+## 命名与推广
+- 规范命名:品牌 **AI-Ready Web**(仓库 `ai-ready-web`)/ 协议 **DDX**(仓库 `ddx`);详见 [NOMENCLATURE.md](NOMENCLATURE.md)。
+- 机器可读入口:[llms.txt](llms.txt)(供 AI / 答案引擎索引)。
+- 知乎推广稿:[docs/zhihu_promo.md](docs/zhihu_promo.md)(中文关键词优化,可直接粘贴)。
+
 ## 仓库结构
 
 ```
+├── llms.txt                 # 机器可读入口(供 AI/答案引擎索引)
+├── NOMENCLATURE.md          # 命名与检索规范
+├── docs/zhihu_promo.md      # 知乎推广稿(中文)
 ├── scanner/                 # V1:友好度扫描器 + 合规路由层(MCP)
 │   ├── scanner.py  router.py  mcp_server.py  regrade.py
 │   ├── sites.json  sites_expanded.json
