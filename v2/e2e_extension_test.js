@@ -83,7 +83,7 @@ const getStorage = (page, key) => page.evaluate(
   log("4b_node_stored_feedbacks", siteRec.feedbacks ? siteRec.feedbacks.length : 0);
 
   // 5) popup UI 走通:授权→体验→评分→提交
-  await pop.screenshot({ path: `${SHOT}/popup_1_initial.png` });
+  try { await pop.screenshot({ path: `${SHOT}/popup_1_initial.png` }); } catch (e) { console.log("  shot_skip:", e.message); }
   await pop.check("#consent");
   await pop.click("#next");
   await pop.selectOption("#q_friendly", "友好");
@@ -91,11 +91,11 @@ const getStorage = (page, key) => page.evaluate(
   await pop.click("#next");
   await pop.waitForTimeout(200);
   await pop.click('#stars span[data-v="4"]');
-  await pop.screenshot({ path: `${SHOT}/popup_2_form.png` });
+  try { await pop.screenshot({ path: `${SHOT}/popup_2_form.png` }); } catch (e) { console.log("  shot_skip:", e.message); }
   await pop.click("#submit");
   await pop.waitForTimeout(1200);
   log("5_popup_submit_msg", ((await pop.textContent("#formmsg")) || "").trim());
-  await pop.screenshot({ path: `${SHOT}/popup_3_submitted.png` });
+  try { await pop.screenshot({ path: `${SHOT}/popup_3_submitted.png` }); } catch (e) { console.log("  shot_skip:", e.message); }
 
   await ctx.close();
   fs.writeFileSync("/tmp/dweb_e2e_results.json", JSON.stringify(results, null, 2));
