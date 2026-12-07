@@ -21,6 +21,9 @@
   #login{max-width:340px;margin:60px auto}
   .hide{display:none}
   label{display:inline-block;min-width:120px}
+  .alert{display:none;background:#fde0dc;color:#a02;border:1px solid #f5b5ab;
+         border-radius:8px;padding:10px 14px;margin:12px 0}
+  .alert.on{display:block}
 </style>
 </head>
 <body>
@@ -34,6 +37,7 @@
 </div>
 
 <div id="panel" class="wrap hide">
+  <div id="alert" class="alert"></div>
   <div class="card">
     <h3>📊 插件监测</h3>
     <div class="grid" id="kpis"></div>
@@ -54,29 +58,45 @@
 
 <script>
 const $=id=>document.getElementById(id);
-async function api(path,opt){const r=await fetch(path,opt);return r;}
-async function showLogin(msg){$("login").classList.remove("hide");$("panel").classList.add("hide");if(msg)$("loginMsg").textContent=msg;}
+let REFRESH=30, ALERT_PCT=40, _timer=null;
+const api=(p,o)=>fetch(p,o);
+
+function showLogin(msg){$("login").classList.remove("hide");$("panel").classList.add("hide");if(msg)$("loginMsg").textContent=msg;}
+function startTimer(){ if(_timer)clearInterval(_timer); _timer=setInterval(loadMetrics, Math.max(5,REFRESH)*1000); }
+
 async function loadMetrics(){
   const r=await api("/metrics");
   if(r.status===401){showLogin();return;}
   const d=await r.json();
   $("login").classList.add("hide");$("panel").classList.remove("hide");
-  const s=d.stats||{},gd=d.grade_dist||{};
+  const s=d.stats||{}, gd=d.grade_dist||{};
   const total=Object.values(gd).reduce((a,b)=>a+b,0)||1;
-  const err=gd["ERR"]||0;
+  const err=gd["ERR"]||0, errPct=Math.round(100*err/total);
   $("kpis").innerHTML=`
     <div class="kpi"><b>${s.downloads??'-'}</b>插件下载量(zip 获取)</div>
     <div class="kpi"><b>${s.registered??'-'}</b>安装注册数</div>
     <div class="kpi"><b>${s.feedbacks??'-'}</b>社区反馈数</div>
     <div class="kpi"><b>${s.unique_feedback_pubs??'-'}</b>独立反馈身份</div>
     <div class="kpi"><b>${s.metrics??'-'}</b>网速指标条</div>
-    <div class="kpi"><b>${Math.round(100*err/total)}%</b>ERR 占比</div>`;
-  $("updated").textContent="更新于 "+new Date((d.ts||0)*1000).toLocaleTimeString();
+    <div class="kpi"><b>${errPct}%</b>ERR 占比</div>`;
+  $("updated").textContent="更新于 "+new Date((d.ts||0)*1000).toLocaleTimeString()+" · 每 "+REFRESH+"s 自动刷新";
+  // 告警:ERR 占比超阈值
+  const al=$("alert");
+  if(errPct>ALERT_PCT){al.classList.add("on");al.textContent=`⚠️ 告警:ERR 占比 ${errPct}% 超过阈值 ${ALERT_PCT}%(海外站访问摩擦偏高)`;document.title="⚠ dweb 监测";}
+  else{al.classList.remove("on");document.title="dweb 后台监测";}
   $("grades").innerHTML="<tr><th>等级</th><th>数量</th></tr>"+
     Object.entries(gd).sort().map(([g,c])=>`<tr><td>${g}</td><td>${c}</td></tr>`).join("");
-  const st=await api("/settings");
-  if(st.ok!==false){const s2=await st.json();$("s_node").value=s2.node_endpoint||"";$("s_refresh").value=s2.refresh_sec||30;$("s_alert").value=s2.alert_err_pct||40;}
+  // 读设置(刷新间隔/告警阈值/节点)
+  try{
+    const st=await api("/settings");
+    if(st.ok!==false){
+      const s2=await st.json();
+      $("s_node").value=s2.node_endpoint||"";$("s_refresh").value=s2.refresh_sec||30;$("s_alert").value=s2.alert_err_pct||40;
+      REFRESH=+$("s_refresh").value||30; ALERT_PCT=+$("s_alert").value||40; startTimer();
+    }
+  }catch(e){}
 }
+
 $("btnLogin").onclick=async()=>{
   const r=await api("/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("pw").value})});
   if(r.ok){loadMetrics();}else{showLogin("密码错误");}
@@ -84,7 +104,8 @@ $("btnLogin").onclick=async()=>{
 $("btnSave").onclick=async()=>{
   const r=await api("/settings",{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({settings:{node_endpoint:$("s_node").value,refresh_sec:+$("s_refresh").value,alert_err_pct:+$("s_alert").value}})});
-  $("saveMsg").textContent=r.ok?"已保存 ✓":"保存失败";
+  if(r.ok){REFRESH=+$("s_refresh").value||30;ALERT_PCT=+$("s_alert").value||40;startTimer();$("saveMsg").textContent="已保存 ✓";}
+  else $("saveMsg").textContent="保存失败";
 };
 loadMetrics();
 </script>
